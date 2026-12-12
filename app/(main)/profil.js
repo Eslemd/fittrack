@@ -3,6 +3,7 @@ import { useState } from 'react';
 import {
   View,
   Alert,
+  Platform,
   Switch,
   StyleSheet,
 } from 'react-native';
@@ -171,30 +172,33 @@ export default function Profil() {
     }
   }
 
+  async function oturumuKapat() {
+    try {
+      await hatirlaticiIptal(user.uid);
+      await signOut(auth);
+    } catch {
+      if (Platform.OS === 'web') {
+        globalThis.alert('Çıkış yapılamadı.');
+      } else {
+        Alert.alert('Çıkış yapılamadı.');
+      }
+    }
+  }
+
   function cikisYap() {
-    Alert.alert(
-      'Çıkış Yap',
-      'Oturumunuzu kapatmak istiyor musunuz?',
-      [
-        {
-          text: 'Vazgeç',
-          style: 'cancel',
-        },
-        {
-          text: 'Çıkış Yap',
-          onPress: async () => {
-            try {
-              await hatirlaticiIptal(user.uid);
+    const message = 'Oturumunuzu kapatmak istiyor musunuz?';
 
-              await signOut(auth);
+    if (Platform.OS === 'web') {
+      if (globalThis.confirm(message)) {
+        void oturumuKapat();
+      }
+      return;
+    }
 
-            } catch {
-              Alert.alert('Çıkış yapılamadı.');
-            }
-          },
-        },
-      ]
-    );
+    Alert.alert('Çıkış Yap', message, [
+      { text: 'Vazgeç', style: 'cancel' },
+      { text: 'Çıkış Yap', onPress: oturumuKapat },
+    ]);
   }
 
   if (loading) return <Yukleniyor />;
