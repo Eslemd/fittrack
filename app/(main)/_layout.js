@@ -80,7 +80,8 @@ export default function MainLayout() {
         name="sensorler"
         options={{
           title: 'Sensörler',
-          href: null,
+          tabBarButton: () => null,
+          tabBarItemStyle: { display: 'none' },
         }}
       />
 
@@ -88,7 +89,8 @@ export default function MainLayout() {
         name="istatistik"
         options={{
           title: 'İstatistikler',
-          href: null,
+          tabBarButton: () => null,
+          tabBarItemStyle: { display: 'none' },
         }}
       />
     </Tabs>
